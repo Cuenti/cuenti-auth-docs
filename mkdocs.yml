@@ -1,0 +1,74 @@
+site_name: cuenti-auth
+site_description: Sesiones e identidad de Cuenti. Guía para integrar fronts, backends, sistemas y terceros.
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Inicio: index.md
+  - Primeros pasos: primeros-pasos.md
+  - Glosario: glosario.md
+  - Navegador:
+      - Login con usuario y clave: login-navegador.md
+      - Login con código OTP: login-otp.md
+      - Cambio de usuario y de empresa: cambio-usuario-y-empresa.md
+  - Backends:
+      - Proteger un backend con /validar: backend-validar.md
+      - Token corto para APIs: token-corto-apis.md
+      - Microfronts: microfront.md
+  - Sistemas y terceros:
+      - Sistema interno (máquina): sistema-interno.md
+      - Integraciones de terceros: integraciones-terceros.md
+      - Tokens del sistema anterior: tokens-legacy.md
+  - Referencia:
+      - Endpoints: referencia-endpoints.md
+      - Errores: errores.md
+      - Cuando el ERP se cae: erp-caido.md
