@@ -1,0 +1,389 @@
+/* Identidad de Cuenti para la documentación de cuenti-auth.
+   Colores y tipografías del front de Cuenti: primario #003e8b, secundario #FFC600,
+   terciario #002149; Quicksand para títulos y Rubik para el texto. */
+
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap");
+
+:root {
+  --cuenti-azul: #003e8b;
+  --cuenti-azul-noche: #002149;
+  --cuenti-azul-claro: #e8eef8;
+  --cuenti-amarillo: #ffc600;
+  --cuenti-amarillo-suave: #fff6d6;
+  --cuenti-tinta: #13233a;
+  --cuenti-gris: #5b6577;
+  --cuenti-borde: #dde4ef;
+  --cuenti-codigo-fondo: #0d1b31;
+  --cuenti-codigo-borde: #1d3050;
+  --cuenti-radio: 12px;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--cuenti-azul-noche);
+  --md-primary-fg-color--light: var(--cuenti-azul);
+  --md-primary-fg-color--dark: #001431;
+  --md-accent-fg-color: var(--cuenti-azul);
+  --md-accent-fg-color--transparent: rgba(0, 62, 139, 0.08);
+  --md-typeset-a-color: var(--cuenti-azul);
+  --md-default-fg-color: var(--cuenti-tinta);
+  --md-default-bg-color: #fbfcfe;
+  --md-typeset-color: var(--cuenti-tinta);
+  --md-code-bg-color: #eef2f8;
+  --md-code-fg-color: #12305e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #071427;
+  --md-primary-fg-color--light: var(--cuenti-azul);
+  --md-primary-fg-color--dark: #040c18;
+  --md-accent-fg-color: var(--cuenti-amarillo);
+  --md-accent-fg-color--transparent: rgba(255, 198, 0, 0.1);
+  --md-typeset-a-color: #8fb6ff;
+  --md-default-bg-color: #0b1526;
+  --md-default-bg-color--light: #0f1d33;
+  --md-code-bg-color: #13233d;
+  --md-code-fg-color: #d6e2f5;
+  --cuenti-borde: #1d3050;
+  --cuenti-azul-claro: #12233f;
+  --cuenti-amarillo-suave: #2a2410;
+  --cuenti-gris: #9aa7bd;
+}
+
+/* ---------- Cabecera y navegación ---------- */
+
+.md-header {
+  background: linear-gradient(90deg, var(--cuenti-azul-noche) 0%, var(--cuenti-azul) 100%);
+  box-shadow: 0 2px 12px rgba(0, 33, 73, 0.25);
+}
+.md-header__button.md-logo img { height: 1.7rem; width: auto; }
+.md-header__topic:first-child { font-family: "Quicksand", sans-serif; font-weight: 700; }
+.md-tabs { background: var(--cuenti-azul-noche); }
+
+.md-search__form { border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.md-search__form:hover { background: rgba(255, 255, 255, 0.2); }
+
+.md-nav__title, .md-nav__item--section > .md-nav__link {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  color: var(--cuenti-azul);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.66rem;
+}
+[data-md-color-scheme="slate"] .md-nav__item--section > .md-nav__link { color: var(--cuenti-amarillo); }
+.md-nav__link--active, .md-nav__link:focus, .md-nav__link:hover { color: var(--cuenti-azul) !important; }
+[data-md-color-scheme="slate"] .md-nav__link--active { color: var(--cuenti-amarillo) !important; }
+.md-nav--primary .md-nav__link--active {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--cuenti-amarillo);
+  padding-left: 0.5rem;
+}
+
+/* ---------- Tipografía ---------- */
+
+.md-typeset { font-size: 0.82rem; line-height: 1.7; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 {
+  font-family: "Quicksand", sans-serif;
+  color: var(--cuenti-azul-noche);
+  letter-spacing: -0.01em;
+}
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4 { color: #eef3fb; }
+.md-typeset h1 { font-weight: 700; font-size: 2rem; margin-bottom: 1rem; }
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 4px;
+  background: var(--cuenti-amarillo);
+}
+.md-typeset h2 {
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--cuenti-borde);
+}
+.md-typeset h3 { font-weight: 700; font-size: 1.05rem; }
+.md-typeset h4 { font-weight: 600; }
+.md-typeset h1 code, .md-typeset h2 code, .md-typeset h3 code {
+  background: var(--cuenti-azul-claro);
+  color: var(--cuenti-azul);
+  border-radius: 6px;
+}
+.md-typeset strong { color: var(--cuenti-azul-noche); }
+[data-md-color-scheme="slate"] .md-typeset strong { color: #fff; }
+
+/* Código en línea */
+.md-typeset :not(pre) > code {
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  font-size: 0.82em;
+  border: 1px solid var(--cuenti-borde);
+  word-break: break-word;
+}
+
+/* ---------- Bloques de código: oscuros en los dos modos ---------- */
+
+.md-typeset pre > code {
+  font-size: 0.74rem;
+  line-height: 1.65;
+  padding: 1.1em 1.3em;
+}
+.md-typeset .highlight,
+.md-typeset pre {
+  --md-code-bg-color: var(--cuenti-codigo-fondo);
+  --md-code-fg-color: #e3ebf7;
+  --md-code-hl-color: rgba(255, 198, 0, 0.18);
+  --md-code-hl-color--light: rgba(255, 198, 0, 0.1);
+  --md-code-hl-keyword-color: #7fb2ff;
+  --md-code-hl-string-color: #a8e6a1;
+  --md-code-hl-number-color: #ffcf5c;
+  --md-code-hl-special-color: #ff9ec7;
+  --md-code-hl-function-color: #ffd866;
+  --md-code-hl-constant-color: #ffb86c;
+  --md-code-hl-name-color: #e3ebf7;
+  --md-code-hl-operator-color: #9fb3d1;
+  --md-code-hl-punctuation-color: #9fb3d1;
+  --md-code-hl-comment-color: #7d8ca8;
+  --md-code-hl-generic-color: #9fb3d1;
+  --md-code-hl-variable-color: #c9a6ff;
+}
+.md-typeset .highlight pre,
+.md-typeset pre {
+  border-radius: var(--cuenti-radio);
+  border: 1px solid var(--cuenti-codigo-borde);
+  box-shadow: 0 6px 20px rgba(0, 33, 73, 0.12);
+}
+.md-typeset pre > code { border-radius: var(--cuenti-radio); }
+/* Bloques largos: altura máxima con desplazamiento propio. */
+.md-typeset .highlight pre > code { max-height: 38rem; overflow: auto; }
+/* Peticiones, respuestas, configuración y texto: las líneas largas se ajustan. */
+.md-typeset .language-http pre > code,
+.md-typeset .language-text pre > code,
+.md-typeset .language-json pre > code,
+.md-typeset .language-env pre > code,
+.md-typeset .language-sh pre > code,
+.md-typeset .language-bash pre > code,
+.md-typeset .language-shell pre > code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.md-typeset .md-clipboard {
+  color: #7d8ca8;
+  background: rgba(13, 27, 49, 0.85);
+  border-radius: 8px;
+  width: 1.9em;
+  height: 1.9em;
+  top: 0.55em;
+  right: 0.55em;
+}
+.md-typeset .md-clipboard::after { width: 1em; height: 1em; margin: 0.45em auto; }
+.md-typeset .md-clipboard:hover { color: var(--cuenti-amarillo); }
+.md-typeset .highlight span.filename {
+  background: #13274a;
+  color: #cfe0ff;
+  border: 1px solid var(--cuenti-codigo-borde);
+  border-bottom: none;
+  border-radius: var(--cuenti-radio) var(--cuenti-radio) 0 0;
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+}
+
+/* ---------- Pestañas de lenguajes ---------- */
+
+.md-typeset .tabbed-set {
+  border-radius: var(--cuenti-radio);
+  margin: 1.2em 0;
+}
+.md-typeset .tabbed-labels {
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: var(--cuenti-azul-claro);
+  box-shadow: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.md-typeset .tabbed-labels > label {
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cuenti-gris);
+  transition: background 0.15s, color 0.15s;
+}
+.md-typeset .tabbed-labels > label:hover { color: var(--cuenti-azul); }
+.md-typeset .tabbed-labels::before, .js .md-typeset .tabbed-labels::before { display: none !important; } /* sin la línea animada */
+.md-typeset .tabbed-labels { overflow: visible; }
+.md-typeset .tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4),
+.md-typeset .tabbed-set > input:nth-child(5):checked ~ .tabbed-labels > :nth-child(5),
+.md-typeset .tabbed-set > input:nth-child(6):checked ~ .tabbed-labels > :nth-child(6),
+.md-typeset .tabbed-set > input:nth-child(7):checked ~ .tabbed-labels > :nth-child(7),
+.md-typeset .tabbed-set > input:nth-child(8):checked ~ .tabbed-labels > :nth-child(8) {
+  background: var(--cuenti-azul);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 62, 139, 0.3);
+}
+.md-typeset .tabbed-content { padding-top: 0.2rem; }
+
+/* ---------- Tablas ---------- */
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--cuenti-borde);
+  border-radius: var(--cuenti-radio);
+  overflow: hidden;
+  font-size: 0.74rem;
+  box-shadow: 0 2px 10px rgba(0, 33, 73, 0.05);
+}
+.md-typeset table:not([class]) th {
+  background: var(--cuenti-azul-noche);
+  color: #fff;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  border: none;
+}
+.md-typeset table:not([class]) td { border-top: 1px solid var(--cuenti-borde); vertical-align: top; }
+.md-typeset table:not([class]) tbody tr:nth-child(even) { background: rgba(0, 62, 139, 0.03); }
+.md-typeset table:not([class]) tbody tr:hover { background: var(--cuenti-amarillo-suave); }
+
+/* ---------- Avisos ---------- */
+
+.md-typeset .admonition, .md-typeset details {
+  border-radius: var(--cuenti-radio);
+  border-width: 0 0 0 4px;
+  box-shadow: 0 2px 12px rgba(0, 33, 73, 0.07);
+  font-size: 0.78rem;
+}
+.md-typeset .admonition-title, .md-typeset summary { font-family: "Quicksand", sans-serif; font-weight: 700; }
+.md-typeset .admonition.note, .md-typeset details.note { border-color: var(--cuenti-azul); }
+.md-typeset .note > .admonition-title, .md-typeset .note > summary { background: var(--cuenti-azul-claro); }
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before { background-color: var(--cuenti-azul); }
+.md-typeset .admonition.tip, .md-typeset details.tip { border-color: var(--cuenti-amarillo); }
+.md-typeset .tip > .admonition-title, .md-typeset .tip > summary { background: var(--cuenti-amarillo-suave); }
+.md-typeset .tip > .admonition-title::before, .md-typeset .tip > summary::before { background-color: #c99a00; }
+
+/* ---------- Diagramas ---------- */
+
+:root {
+  --md-mermaid-font-family: "Rubik", sans-serif;
+  --md-mermaid-node-bg-color: #e8eef8;
+  --md-mermaid-node-fg-color: #002149;
+  --md-mermaid-edge-color: #003e8b;
+  --md-mermaid-label-bg-color: #fbfcfe;
+  --md-mermaid-label-fg-color: #002149;
+  --md-mermaid-sequence-actor-bg-color: #002149;
+  --md-mermaid-sequence-actor-fg-color: #ffffff;
+  --md-mermaid-sequence-actor-border-color: #002149;
+  --md-mermaid-sequence-actor-line-color: #9fb3d1;
+  --md-mermaid-sequence-actorman-bg-color: #002149;
+  --md-mermaid-sequence-actorman-line-color: #002149;
+  --md-mermaid-sequence-box-bg-color: #fff6d6;
+  --md-mermaid-sequence-box-fg-color: #002149;
+  --md-mermaid-sequence-label-bg-color: #ffc600;
+  --md-mermaid-sequence-label-fg-color: #002149;
+  --md-mermaid-sequence-loop-bg-color: #fff6d6;
+  --md-mermaid-sequence-loop-fg-color: #002149;
+  --md-mermaid-sequence-loop-border-color: #ffc600;
+  --md-mermaid-sequence-message-fg-color: #13233a;
+  --md-mermaid-sequence-message-line-color: #003e8b;
+  --md-mermaid-sequence-note-bg-color: #fff6d6;
+  --md-mermaid-sequence-note-fg-color: #13233a;
+  --md-mermaid-sequence-note-border-color: #ffc600;
+  --md-mermaid-sequence-number-bg-color: #ffc600;
+  --md-mermaid-sequence-number-fg-color: #002149;
+}
+.md-typeset .mermaid {
+  background: #fff;
+  border: 1px solid var(--cuenti-borde);
+  border-radius: var(--cuenti-radio);
+  padding: 1.2rem;
+  box-shadow: 0 2px 12px rgba(0, 33, 73, 0.05);
+}
+[data-md-color-scheme="slate"] .md-typeset .mermaid { background: #f4f7fc; }
+
+/* ---------- Portada ---------- */
+
+.cuenti-hero {
+  margin: -1.2rem -0.8rem 2rem;
+  padding: 3rem 2.4rem 2.6rem;
+  border-radius: 0 0 24px 24px;
+  color: #fff;
+  background:
+    linear-gradient(135deg, #002149 0%, #003e8b 100%);
+  position: relative;
+  overflow: hidden;
+}
+.cuenti-hero::before,
+.cuenti-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cuenti-hero::before {
+  width: 22rem; height: 22rem; right: -6rem; top: -9rem;
+  border: 2.6rem solid rgba(255, 198, 0, 0.9);
+}
+.cuenti-hero::after {
+  width: 9rem; height: 9rem; right: 9rem; bottom: -5rem;
+  background: rgba(255, 255, 255, 0.07);
+}
+.cuenti-hero > * { position: relative; z-index: 1; }
+.cuenti-hero__eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cuenti-amarillo);
+  margin-bottom: 0.6rem;
+}
+.cuenti-hero img.cuenti-hero__logo { height: 2.6rem; margin-bottom: 1.4rem; }
+.md-typeset .cuenti-hero h1 { color: #fff; font-size: 2.3rem; margin: 0 0 0.6rem; }
+.md-typeset .cuenti-hero h1::after { display: none; }
+.cuenti-hero p { font-size: 0.95rem; max-width: 40rem; color: #dbe6f7; margin: 0 0 1.4rem; }
+.md-typeset .cuenti-hero .md-button {
+  border-radius: 999px;
+  margin: 0 0.5rem 0.5rem 0;
+  font-weight: 600;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.md-typeset .cuenti-hero .md-button--primary {
+  background: var(--cuenti-amarillo);
+  border-color: var(--cuenti-amarillo);
+  color: var(--cuenti-azul-noche);
+}
+.md-typeset .cuenti-hero .md-button:hover { background: #fff; color: var(--cuenti-azul-noche); border-color: #fff; }
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-radius: var(--cuenti-radio);
+  border: 1px solid var(--cuenti-borde);
+  background: var(--md-default-bg-color);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--cuenti-amarillo);
+  box-shadow: 0 10px 24px rgba(0, 33, 73, 0.12);
+}
+.md-typeset .grid.cards .lg { color: var(--cuenti-azul); }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards .lg { color: var(--cuenti-amarillo); }
+.md-typeset .grid.cards > ul > li > hr { border-color: var(--cuenti-borde); margin: 0.6rem 0; }
+
+/* ---------- Ancho ---------- */
+
+.md-grid { max-width: 76rem; }
+
+/* ---------- Pie ---------- */
+
+.md-footer, .md-footer-meta { background: var(--cuenti-azul-noche); }
