@@ -1,7 +1,104 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="cuenti-hero" markdown>
+
+<span class="cuenti-hero__eyebrow">Documentación para integradores</span>
+
 # cuenti-auth
 
-cuenti-auth es el servicio de sesiones e identidad de Cuenti. Responde una sola pregunta, de forma rápida y
-segura: **¿quién hace esta petición?**
+<p>El servicio de sesiones e identidad de Cuenti. Responde una sola pregunta, rápido y de forma segura:
+<strong style="color:#ffc600">¿quién hace esta petición?</strong></p>
+
+[Primeros pasos](primeros-pasos.md){ .md-button .md-button--primary }
+[Proteger un backend](backend-validar.md){ .md-button }
+[Errores](errores.md){ .md-button }
+
+</div>
+
+## ¿Qué quieres hacer?
+
+<div class="grid cards" markdown>
+
+-   :material-login:{ .lg .middle } __Iniciar sesión en el navegador__
+
+    ---
+
+    Usuario y clave o código por WhatsApp o correo, con cookie `HttpOnly` y un módulo de sesión listo.
+
+    [:octicons-arrow-right-24: Login con usuario y clave](login-navegador.md) ·
+    [con código](login-otp.md)
+
+-   :material-account-switch:{ .lg .middle } __Cambiar de usuario o de empresa__
+
+    ---
+
+    El empleado cambia con su segunda clave (PIN) o la empresa cambia sin volver a pedir la clave.
+
+    [:octicons-arrow-right-24: Cambio de usuario y empresa](cambio-usuario-y-empresa.md)
+
+-   :material-shield-check:{ .lg .middle } __Proteger tu API__
+
+    ---
+
+    Una llamada a `/validar` por petición. Middleware listo para copiar en Go, Node.js y Java.
+
+    [:octicons-arrow-right-24: Proteger un backend](backend-validar.md)
+
+-   :material-key-arrow-right:{ .lg .middle } __Llamar una API en otro dominio__
+
+    ---
+
+    Tokens de segundos de vida que el front pide y tu API valida, sin exponer la cookie.
+
+    [:octicons-arrow-right-24: Token corto](token-corto-apis.md)
+
+-   :material-application-brackets:{ .lg .middle } __Publicar un microfront__
+
+    ---
+
+    Tu aplicación se abre desde Cuenti con la sesión del usuario y su propia cookie.
+
+    [:octicons-arrow-right-24: Microfronts](microfront.md)
+
+-   :material-robot-outline:{ .lg .middle } __Procesos sin usuario__
+
+    ---
+
+    Nómina, facturación recurrente: identidad de máquina con llave propia y prueba DPoP.
+
+    [:octicons-arrow-right-24: Sistema interno](sistema-interno.md)
+
+-   :material-handshake-outline:{ .lg .middle } __Integraciones de clientes__
+
+    ---
+
+    El sistema de un cliente consume una API de Cuenti con su token `cit_`.
+
+    [:octicons-arrow-right-24: Integraciones de terceros](integraciones-terceros.md)
+
+-   :material-history:{ .lg .middle } __Migrar del sistema anterior__
+
+    ---
+
+    Sigue validando tokens viejos a través de cuenti-auth mientras migras.
+
+    [:octicons-arrow-right-24: Tokens del sistema anterior](tokens-legacy.md)
+
+-   :material-alert-circle-outline:{ .lg .middle } __Entender un error__
+
+    ---
+
+    Qué significa cada `401`, `403`, `429` y `503`, y qué debe hacer tu código.
+
+    [:octicons-arrow-right-24: Errores](errores.md)
+
+</div>
+
+## Cómo encaja
 
 - Hace el inicio de sesión del navegador, con usuario y clave o con un código por WhatsApp o correo, y deja una
   cookie `HttpOnly` que ningún JavaScript puede leer.
@@ -24,21 +121,6 @@ flowchart LR
     S[Sistema interno] -- token DPoP --> B
     T[Integración de un cliente] -- token cit_ --> B
 ```
-
-## ¿Por dónde empiezo?
-
-| Quiero... | Lee |
-|---|---|
-| Entender las piezas y elegir mi caso | [Primeros pasos](primeros-pasos.md) |
-| Que el usuario inicie sesión en mi front | [Login con usuario y clave](login-navegador.md) o [con código OTP](login-otp.md) |
-| Cambiar de empleado o de empresa sin pedir la clave otra vez | [Cambio de usuario y de empresa](cambio-usuario-y-empresa.md) |
-| Saber quién llama a mi API | [Proteger un backend con `/validar`](backend-validar.md) |
-| Llamar desde el front a una API en otro dominio | [Token corto para APIs](token-corto-apis.md) |
-| Abrir mi aplicación desde Cuenti con la sesión del usuario | [Microfronts](microfront.md) |
-| Que un proceso sin usuario llame a otro backend | [Sistema interno](sistema-interno.md) |
-| Que el sistema de un cliente consuma una API de Cuenti | [Integraciones de terceros](integraciones-terceros.md) |
-| Seguir validando tokens del sistema anterior mientras migro | [Tokens del sistema anterior](tokens-legacy.md) |
-| Saber qué significa un código de error | [Errores](errores.md) |
 
 !!! note "Convenciones de esta documentación"
     - `https://<auth-host>/cuenti-auth` es la URL pública de cuenti-auth; `https://app.<dominio>` es el front de

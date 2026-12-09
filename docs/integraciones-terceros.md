@@ -235,7 +235,8 @@ Todos los ejemplos leen el token de la variable de entorno `CUENTI_INTEGRACION`,
     done
 
     if [[ "$ESTADO" == 401 ]]; then
-      echo "token rechazado: $(jq -r '.motivo // .message' "$TMP/cuerpo")" >&2   # no reintentar
+      # no reintentar
+      echo "token rechazado: $(jq -r '.motivo // .message' "$TMP/cuerpo")" >&2
       exit 1
     fi
     echo "$ESTADO $(cat "$TMP/cuerpo")"

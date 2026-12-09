@@ -26,8 +26,10 @@ aplicación: no pidas otra.
 **2. Configura tu proceso.**
 
 ```env
-CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth   # sin barra final; el middleware agrega /validar
-CUENTI_BACKEND_KEY=cab_<llave>                     # de un secreto; nunca en el repositorio ni en un log
+# sin barra final; el middleware agrega /validar
+CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth
+# de un secreto; nunca en el repositorio ni en un log
+CUENTI_BACKEND_KEY=cab_<llave>
 ```
 
 Copia la llave sin comillas, espacios ni salto de línea, y reinicia el proceso después de cambiarla.

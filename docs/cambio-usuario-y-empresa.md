@@ -261,7 +261,8 @@ comprobar la lista justo antes de cambiar. Un `id_empresa` manipulado en el nave
     ```bash
     BASE='https://app.<dominio>/cuenti-auth'
     ORIGEN='https://app.<dominio>'
-    JAR=cookies.txt   # con la cookie de un login previo
+    # con la cookie de un login previo
+    JAR=cookies.txt
 
     # Cambio de usuario con PIN (-c: guarda la cookie nueva)
     curl -sS -i -X POST "$BASE/sesion/cambiar-usuario" -b "$JAR" -c "$JAR" \

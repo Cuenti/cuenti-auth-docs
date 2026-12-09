@@ -422,7 +422,8 @@ tus APIs mandando al login ante un `401`, y cerrar sesión. Las páginas [Login 
     # En el navegador, cuenti-auth se llama en el mismo origen del front.
     BASE='https://app.<dominio>/cuenti-auth'
     ORIGEN='https://app.<dominio>'
-    JAR=cookies.txt   # curl guarda aquí la cookie de sesión
+    # curl guarda aquí la cookie de sesión
+    JAR=cookies.txt
 
     # 1. Empresas del usuario
     curl -sS -X POST "$BASE/empresas" \

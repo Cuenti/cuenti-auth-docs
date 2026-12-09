@@ -145,12 +145,14 @@ dentro del presupuesto y deja pasar la petición solo con `200`. La URL se toma 
       if [[ "$ESTADO" != 429 && "$ESTADO" != 503 ]] || (( intento == 3 )); then break; fi
       ESPERA=$(awk 'tolower($1) == "retry-after:" {print $2 + 0}' "$TMP/cabeceras")
       ESPERA=${ESPERA:-$intento}
-      if (( ESPERADO + ESPERA > 5 )); then break; fi       # presupuesto agotado: no esperar más
+      # presupuesto agotado: no esperar más
+      if (( ESPERADO + ESPERA > 5 )); then break; fi
       ESPERADO=$(( ESPERADO + ESPERA )); sleep "$ESPERA"
     done
 
     echo "$ESTADO $(cat "$TMP/cuerpo")"
-    [[ "$ESTADO" == 200 ]]                                   # 200 ⇒ autenticado
+    # 200 ⇒ autenticado
+    [[ "$ESTADO" == 200 ]]
     ```
 
 === "Go"

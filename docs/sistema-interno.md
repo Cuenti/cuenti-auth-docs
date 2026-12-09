@@ -207,9 +207,11 @@ vez ante un `401`.
 Variables de entorno comunes:
 
 ```sh
-export CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth   # exacta, sin barra final
+# exacta, sin barra final
+export CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth
 export CUENTI_CLIENT_ID=nomina
-export CUENTI_LLAVE=/etc/nomina/llave/privada.pem         # EC P-256, PEM PKCS#8
+# EC P-256, PEM PKCS#8
+export CUENTI_LLAVE=/etc/nomina/llave/privada.pem
 ```
 
 === "curl"
@@ -295,7 +297,8 @@ export CUENTI_LLAVE=/etc/nomina/llave/privada.pem         # EC P-256, PEM PKCS#8
     renovar_token() {
       con_reintentos pedir_token
       if [[ "$ESTADO" != 200 ]]; then echo "/token: $ESTADO $CUERPO" >&2; exit 1; fi
-      TOKEN=$(jq -r .access_token <<<"$CUERPO")     # vale 10 minutos: reutilízalo
+      # vale 10 minutos: reutilízalo
+      TOKEN=$(jq -r .access_token <<<"$CUERPO")
     }
 
     llamar() {
@@ -305,7 +308,8 @@ export CUENTI_LLAVE=/etc/nomina/llave/privada.pem         # EC P-256, PEM PKCS#8
 
     renovar_token
     con_reintentos llamar
-    if [[ "$ESTADO" == 401 ]]; then          # token vencido o rechazado: uno nuevo y un solo reintento
+    # token vencido o rechazado: uno nuevo y un solo reintento
+    if [[ "$ESTADO" == 401 ]]; then
       renovar_token
       con_reintentos llamar
     fi

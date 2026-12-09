@@ -36,8 +36,10 @@ Si lo pides, también un kit con la página `/launch` lista y ejemplos en varios
 **3. Configura el servidor del front y la API** (la misma llave en los dos):
 
 ```env
-CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth   # sin barra final, sin /validar
-CUENTI_BACKEND_KEY=cab_<llave>                     # de un secreto; nunca en el repositorio, un chat o un log
+# sin barra final, sin /validar
+CUENTI_AUTH_URL=https://<auth-host>/cuenti-auth
+# de un secreto; nunca en el repositorio, un chat o un log
+CUENTI_BACKEND_KEY=cab_<llave>
 CUENTI_AUTH_AUD=reparaciones
 ```
 
